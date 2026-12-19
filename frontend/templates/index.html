@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAugment AI — Intelligent Traffic Surveillance Augmentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <!-- Subtle Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Technical Grid Backdrop -->
+  <div class="tech-grid-overlay" aria-hidden="true">
+    <div class="grid-col"></div>
+    <div class="grid-col"></div>
+    <div class="grid-col"></div>
+    <div class="grid-col"></div>
+  </div>
+
+  <!-- =========================================================================
+       Floating Black Capsule Navigation (Aller Studio Inspired)
+       ========================================================================= -->
+  <header class="app-header">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#top" class="brand-group">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-wordmark">TRAFFIC AUGMENT <span class="brand-ai">AI</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#top" class="nav-link active">OVERVIEW</a>
+        <a href="#studioSection" class="nav-link">STUDIO</a>
+        <a href="#technologySection" class="nav-link">TECHNOLOGY</a>
+        <a href="#aboutSection" class="nav-link">ABOUT</a>
+      </div>
+
+      <button type="button" class="btn-nav-cta magnetic-btn" id="btnHeroUpload">
+        <span>OPEN STUDIO</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </button>
+    </nav>
+
+    <!-- Slim White System Status Strip -->
+    <div class="status-bar" role="status" aria-live="polite">
+      <div class="status-bar-item">
+        <span class="status-dot" id="cvStatusDot"></span>
+        <span class="status-label">COMPUTER VISION ENGINE</span>
+      </div>
+      <div class="status-bar-divider" aria-hidden="true"></div>
+      <div class="status-bar-item">
+        <span class="status-dot" id="genaiStatusDot"></span>
+        <span id="genaiStatusText" class="status-label">GENERATIVE AI STATUS: CHECKING...</span>
+      </div>
+      <div class="status-bar-divider" aria-hidden="true"></div>
+      <div class="status-bar-item">
+        <span class="status-dot active"></span>
+        <span id="diskFreeText" class="status-label">SYSTEM OPERATIONAL STATUS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Hero Section — Traffic Signal Camera POV Simulation
+       ========================================================================= -->
+  <section class="hero-stage" id="top">
+    <!-- Technical Corner Annotations & Crosshairs -->
+    <div class="hero-meta-top" aria-hidden="true">
+      <span class="mono-tag">01 // OVERVIEW</span>
+      <span class="crosshair">+</span>
+      <span class="mono-tag">Not made for ordinary conditions. Built for every road.</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-tags reveal-item">
+          <span class="hero-tag-dot" aria-hidden="true"></span>
+          <span>AI-POWERED COMPUTER VISION · TRAFFIC INTELLIGENCE</span>
+        </div>
+
+        <h1 class="hero-headline reveal-item">
+          <span class="hero-light">Train vision systems</span><br>
+          <span class="hero-bold">for the unpredictable.</span>
+        </h1>
+
+        <p class="hero-description reveal-item">
+          Transform ordinary traffic surveillance images into challenging real-world
+          scenarios through intelligent augmentation and generative AI.
+        </p>
+
+        <div class="hero-actions reveal-item">
+          <button type="button" class="btn-hero-primary magnetic-btn" id="btnHeroBrowse">
+            <span>LAUNCH THE STUDIO</span>
+            <span class="btn-circle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </button>
+          <a href="#technologySection" class="btn-hero-outline magnetic-btn">
+            <span>EXPLORE TECHNOLOGY</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-visual" id="heroVehicleWrap" role="button" tabindex="0" aria-label="Toggle traffic signal light for continuous camera flow simulation">
+          <div class="vehicle-hud-top" aria-hidden="true">
+            <span class="mono-tag"><span class="rec-dot">●</span> CAM-04 // SIGNAL POV</span>
+            <span class="mono-tag vehicle-hint" id="signalHintTag">SIGNAL: RED · CLICK TO GO</span>
+          </div>
+          <canvas id="vehicleCanvas" aria-label="Traffic Signal Point-of-View Camera Loop Simulation"></canvas>
+          <div class="vehicle-hud-bottom" aria-hidden="true">
+            <span class="crosshair">+</span>
+            <span class="mono-tag" id="camTelemetryTag">INTERSECTION LOOP · STANDBY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Status & Quick Action Bar -->
+    <div class="hero-bottom-bar">
+      <div class="hero-frame-status" id="heroContextPill" role="button" tabindex="0">
+        <span class="context-label">ACTIVE FRAME</span>
+        <span class="context-primary" id="heroFrameName">No frame loaded</span>
+        <span class="context-meta" id="heroFrameMeta">Upload a surveillance image to begin</span>
+      </div>
+      <div class="hero-bottom-right">
+        <span class="mono-tag hide-mobile">SCROLL TO WORKSPACE</span>
+        <button type="button" class="btn-get-quote magnetic-btn" id="btnQuickStart">
+          Upload &amp; Augment
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Main Studio Workspace (All Existing Functional IDs Preserved)
+       ========================================================================= -->
+  <section class="studio-section-wrap" id="studioSection">
+    <div class="section-header-bar">
+      <div class="section-header-left">
+        <span class="hero-tag-dot" aria-hidden="true"></span>
+        <span class="mono-tag">02 // AUGMENTATION STUDIO</span>
+      </div>
+      <span class="mono-tag">DETERMINISTIC CV + CLOUD GENAI PIPELINE</span>
+    </div>
+
+    <main class="app-container">
+
+      <!-- LEFT COLUMN: Ingestion & Control Sidebar -->
+      <aside class="sidebar-panel">
+
+        <!-- Card 1: Source Image(s) Upload -->
+        <div class="card reveal-on-scroll">
+          <div class="card-title">
+            <span>1. Source Images</span>
+            <span class="tag">Single or Batch</span>
+          </div>
+
+          <div class="upload-dropzone" id="uploadDropzone">
+            <div class="upload-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="upload-text">Drag &amp; drop traffic image(s), or browse</div>
+            <div class="upload-hint">Select one or multiple JPG, PNG, BMP, WebP (Max 128MB)</div>
+          </div>
+          <input type="file" id="imageFileInput" class="hidden-input" accept=".jpg,.jpeg,.png,.bmp,.webp" multiple>
+
+          <!-- Optional Companion YOLO Annotation File Input -->
+          <div class="label-attach-row">
+            <label for="labelFileInput" class="label-attach-title">Attach YOLO Label(s) (.txt — matched by filename)</label>
+            <input type="file" id="labelFileInput" accept=".txt" class="label-file-input" multiple>
+          </div>
+
+          <!-- Uploaded Input Batch Queue -->
+          <div class="batch-queue-panel" id="batchQueuePanel">
+            <div class="batch-queue-header">
+              <span class="batch-queue-title" id="batchQueueCount">Input Queue (0)</span>
+              <div class="batch-queue-actions">
+                <button type="button" class="btn-mini" id="btnAddMoreImages" title="Add more images to queue">+ Add</button>
+                <button type="button" class="btn-mini btn-mini-danger" id="btnClearBatch" title="Clear uploaded queue">Clear</button>
+              </div>
+            </div>
+            <div class="batch-queue-list" id="batchQueueList"></div>
+          </div>
+
+          <!-- Ingested Image Specs Badge -->
+          <div class="source-specs" id="sourceSpecs">
+            <div class="spec-row">
+              <span>Filename</span>
+              <span class="spec-val" id="specFilename">-</span>
+            </div>
+            <div class="spec-row">
+              <span>Dimensions</span>
+              <span class="spec-val" id="specDims">-</span>
+            </div>
+            <div class="spec-row">
+              <span>Annotations</span>
+              <span class="spec-val" id="specBoxes">0 vehicle boxes</span>
+            </div>
+            <div class="spec-row">
+              <span>Quality Check</span>
+              <span class="spec-val" id="specBlur">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Augmentation Studio Controls -->
+        <div class="card reveal-on-scroll">
+          <div class="card-title">
+            <span>2. Augmentation Studio</span>
+            <span class="tag">Dual-Engine</span>
+          </div>
+
+          <!-- Engine Mode Switcher Tabs -->
+          <div class="tab-switch">
+            <button type="button" class="tab-btn active" id="tabCV">Deterministic CV</button>
+            <button type="button" class="tab-btn" id="tabGenAI">Generative AI</button>
+          </div>
+
+          <!-- ================= DETERMINISTIC CV CONTROLS ================= -->
+          <div id="cvControlsSection">
+            <div class="transform-grid">
+              <div class="transform-item active" data-transform="rain">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v2"/><path d="M16 19v2"/></svg>
+                </span>
+                <span class="label">Rain</span>
+              </div>
+              <div class="transform-item" data-transform="fog">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16"/><path d="M6 18h12"/><path d="M4 10h16"/><path d="M8 6h8"/></svg>
+                </span>
+                <span class="label">Fog</span>
+              </div>
+              <div class="transform-item" data-transform="night">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </span>
+                <span class="label">Night</span>
+              </div>
+              <div class="transform-item" data-transform="brightness">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </span>
+                <span class="label">Exposure</span>
+              </div>
+              <div class="transform-item" data-transform="shadows">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8l6-4"/><path d="M12 13l7-4.5"/><path d="M12 18l5-3.2"/></svg>
+                </span>
+                <span class="label">Shadows</span>
+              </div>
+              <div class="transform-item" data-transform="perspective">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19L6 5h12l4 14H2z"/><path d="M12 5v14"/></svg>
+                </span>
+                <span class="label">Perspective</span>
+              </div>
+              <div class="transform-item" data-transform="flip">
+                <span class="icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg>
+                </span>
+                <span class="label">Flip</span>
+              </div>
+            </div>
+
+            <!-- Base Intensity Control -->
+            <div class="form-group">
+              <div class="form-label">
+                <span>Severity Intensity</span>
+                <span class="form-val" id="intensityVal">0.60</span>
+              </div>
+              <input type="range" class="range-slider" id="intensitySlider" min="0.0" max="1.0" step="0.05" value="0.6">
+              <div class="preset-group">
+                <button type="button" class="btn-preset" data-val="0.3">Light</button>
+                <button type="button" class="btn-preset active" data-val="0.6">Moderate</button>
+                <button type="button" class="btn-preset" data-val="0.9">Heavy</button>
+              </div>
+            </div>
+
+            <!-- Contextual Controls for specific transformations -->
+            <div class="contextual-option" id="opt_rain">
+              <div class="form-group">
+                <div class="form-label">
+                  <span>Wind Slant Angle</span>
+                  <span class="form-val" id="rainAngleVal">-18°</span>
+                </div>
+                <input type="range" class="range-slider" id="rainAngleSlider" min="-40" max="40" step="2" value="-18">
+              </div>
+            </div>
+
+            <div class="contextual-option" id="opt_night" style="display: none;">
+              <div class="form-group checkbox-row">
+                <span class="checkbox-label">Preserve Headlights &amp; Signs</span>
+                <input type="checkbox" id="nightLightsCheck" checked class="accent-check">
+              </div>
+            </div>
+
+            <div class="contextual-option" id="opt_brightness" style="display: none;">
+              <div class="form-group">
+                <div class="form-label">
+                  <span>Brightness Gain</span>
+                  <span class="form-val" id="brightnessVal">0.00</span>
+                </div>
+                <input type="range" class="range-slider" id="brightnessSlider" min="-0.6" max="0.6" step="0.05" value="0.0">
+              </div>
+              <div class="form-group">
+                <div class="form-label">
+                  <span>Contrast Multiplier</span>
+                  <span class="form-val" id="contrastVal">1.00</span>
+                </div>
+                <input type="range" class="range-slider" id="contrastSlider" min="0.4" max="2.2" step="0.1" value="1.0">
+              </div>
+            </div>
+
+            <div class="contextual-option" id="opt_shadows" style="display: none;">
+              <div class="form-group">
+                <label class="form-label" for="shadowTypeSelect">Shadow Geometry</label>
+                <select class="select-input" id="shadowTypeSelect">
+                  <option value="polygon">Realistic Polygonal Gantry/Overpass</option>
+                  <option value="linear">Diagonal Linear Bridge Band</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="contextual-option" id="opt_perspective" style="display: none;">
+              <div class="form-group">
+                <div class="form-label">
+                  <span>Camera Pitch (Down/Up)</span>
+                  <span class="form-val" id="perspTiltVal">0.30</span>
+                </div>
+                <input type="range" class="range-slider" id="perspTiltSlider" min="-0.6" max="0.6" step="0.05" value="0.30">
+              </div>
+              <div class="form-group">
+                <div class="form-label">
+                  <span>Camera Pan (Left/Right)</span>
+                  <span class="form-val" id="perspPanVal">0.00</span>
+                </div>
+                <input type="range" class="range-slider" id="perspPanSlider" min="-0.5" max="0.5" step="0.05" value="0.00">
+              </div>
+            </div>
+
+            <!-- Reproducibility Seed -->
+            <div class="form-group">
+              <div class="form-label">
+                <span>Random Seed (Optional)</span>
+                <span class="form-val">Deterministic</span>
+              </div>
+              <input type="number" class="text-input" id="seedInput" placeholder="e.g. 42 for exact reproducibility">
+            </div>
+
+            <button type="button" class="btn-primary magnetic-btn" id="btnApplyCV" disabled>
+              <span id="btnApplyCVLabel">Apply CV Augmentation</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <!-- ================= GENERATIVE AI CONTROLS ================= -->
+          <div id="genaiControlsSection" style="display: none;">
+            <div class="genai-banner" id="genaiBanner">
+              <strong>Notice:</strong> Cloud Generative AI requires a free Hugging Face API Token (<code>HF_TOKEN</code>). When unconfigured, deterministic CV remains 100% operational.
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">
+                <span>Diffusion Model</span>
+                <span class="tag tag-teal">Hugging Face</span>
+              </div>
+              <select class="select-input" id="genaiModelSelect">
+                <option value="timbrooks/instruct-pix2pix" selected>timbrooks/instruct-pix2pix (Text-Guided Editing)</option>
+                <option value="black-forest-labs/FLUX.1-Kontext-dev">black-forest-labs/FLUX.1-Kontext-dev</option>
+                <option value="black-forest-labs/FLUX.1-dev">black-forest-labs/FLUX.1-dev</option>
+                <option value="stabilityai/stable-diffusion-xl-refiner-1.0">stabilityai/stable-diffusion-xl-refiner-1.0</option>
+                <option value="custom">Custom Hugging Face Model...</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="genaiCustomModelGroup" style="display: none;">
+              <label class="form-label" for="genaiCustomModel">Custom Model ID</label>
+              <input type="text" class="text-input" id="genaiCustomModel" placeholder="e.g. organization/model-id">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="genaiInstructionSelect">Environmental Condition Instruction</label>
+              <select class="select-input" id="genaiInstructionSelect">
+                <option value="rain">Heavy Monsoon Rain (Streaks &amp; Wet Reflections)</option>
+                <option value="fog">Dense Atmospheric Fog (Low Visibility)</option>
+                <option value="night">Surveillance Midnight (Glowing Headlights)</option>
+                <option value="shadow">Harsh Afternoon Direct Sun Shadows</option>
+                <option value="snow">Winter Slush &amp; Snow Accumulation</option>
+                <option value="custom">Custom Text Instruction...</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="genaiCustomPromptGroup" style="display: none;">
+              <label class="form-label" for="genaiCustomPrompt">Prompt</label>
+              <textarea class="text-input" id="genaiCustomPrompt" rows="3" placeholder="Describe the environmental editing transformation..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">
+                <span>Text Guidance Scale (CFG)</span>
+                <span class="form-val" id="genaiGuidanceVal">7.5</span>
+              </div>
+              <input type="range" class="range-slider" id="genaiGuidanceSlider" min="2.0" max="15.0" step="0.5" value="7.5">
+            </div>
+
+            <div class="form-group">
+              <div class="form-label">
+                <span>Image Structural Retention Scale</span>
+                <span class="form-val" id="genaiImgGuidanceVal">1.5</span>
+              </div>
+              <input type="range" class="range-slider" id="genaiImgGuidanceSlider" min="1.0" max="3.0" step="0.1" value="1.5">
+            </div>
+
+            <button type="button" class="btn-primary magnetic-btn" id="btnApplyGenAI" disabled>
+              <span id="btnApplyGenAILabel">Synthesize Cloud Variation</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Comparison Stage, QC Panel, & History -->
+      <section class="stage-panel">
+
+        <!-- Stage Header -->
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <h2>Surveillance Comparison Studio</h2>
+            <p>Inspect original traffic imagery against environmental augmentations</p>
+          </div>
+          <div class="view-controls">
+            <button type="button" class="btn-view active" id="btnViewSplit">Split Slider</button>
+            <button type="button" class="btn-view" id="btnViewSide">Side-by-Side</button>
+            <button type="button" class="btn-view active" id="btnToggleBBoxes" title="Toggle YOLO Bounding Boxes Overlay">
+              <span>Show BBoxes</span>
+            </button>
+            <div class="viewer-zoom-bar" aria-label="Viewer Zoom Controls">
+              <button type="button" class="btn-zoom" id="btnZoomOut" title="Zoom Out">−</button>
+              <span class="zoom-readout" id="zoomReadout">100%</span>
+              <button type="button" class="btn-zoom" id="btnZoomIn" title="Zoom In">+</button>
+              <button type="button" class="btn-zoom" id="btnZoomFit" title="Fit to Screen">Fit</button>
+              <button type="button" class="btn-zoom" id="btnFullscreen" title="Fullscreen">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Comparison Viewer Wrapper -->
+        <div class="viewer-wrapper" id="viewerWrapper">
+          <div class="viewer-loader" id="viewerLoader">
+            <div class="spinner"></div>
+            <p id="loaderText">Processing surveillance frame...</p>
+          </div>
+
+          <div class="empty-viewer" id="emptyViewer">
+            <div class="empty-icon-wrap">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p class="empty-title">No traffic image loaded yet.</p>
+            <p class="empty-sub">Upload a surveillance frame from the left panel to begin.</p>
+          </div>
+
+          <div class="split-viewer" id="splitViewer">
+            <span class="viewer-badge viewer-badge-left">ORIGINAL</span>
+            <span class="viewer-badge viewer-badge-right" id="splitRightBadge">PREVIEW</span>
+            <img class="split-img" id="splitAugmentedImg" src="" alt="Augmented View" />
+            <canvas class="split-canvas" id="splitAugCanvas"></canvas>
+            <div class="split-overlay" id="splitOverlay">
+              <img id="splitOriginalImg" src="" alt="Original View" />
+              <canvas class="split-canvas" id="splitOrigCanvas"></canvas>
+            </div>
+            <div class="split-handle" id="splitHandle">⇄</div>
+          </div>
+
+          <div class="side-by-side-viewer" id="sideBySideViewer">
+            <div class="preview-pane">
+              <div class="pane-label">
+                <span>Original Frame</span>
+                <span class="tag">Source</span>
+              </div>
+              <div class="pane-canvas-wrap">
+                <img id="sideOrigImg" src="" alt="Original Image" />
+                <canvas id="sideOrigCanvas"></canvas>
+              </div>
+            </div>
+            <div class="preview-pane">
+              <div class="pane-label">
+                <span>Augmented Frame</span>
+                <span class="tag tag-lime">Synthetic</span>
+              </div>
+              <div class="pane-canvas-wrap">
+                <img id="sideAugImg" src="" alt="Augmented Image" />
+                <canvas id="sideAugCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QC Panel -->
+        <div id="qcSection">
+          <div class="qc-panel" id="qcPanel" style="display: none;">
+            <div class="qc-card">
+              <div class="qc-header">Laplacian Sharpness</div>
+              <div class="qc-metric">
+                <span id="qcBlurVal">0</span>
+                <span class="qc-pill pass" id="qcBlurPill">PASS</span>
+              </div>
+            </div>
+            <div class="qc-card">
+              <div class="qc-header">Mean Luminance</div>
+              <div class="qc-metric">
+                <span id="qcBrightVal">0</span>
+                <span class="qc-pill pass" id="qcBrightPill">PASS</span>
+              </div>
+            </div>
+            <div class="qc-card">
+              <div class="qc-header">RMS Contrast</div>
+              <div class="qc-metric">
+                <span id="qcContrastVal">0</span>
+                <span class="qc-pill pass" id="qcContrastPill">PASS</span>
+              </div>
+            </div>
+            <div class="qc-card">
+              <div class="qc-header">Overall Quality Gate</div>
+              <div class="qc-metric">
+                <span class="qc-sub-label">Automated Audit</span>
+                <span class="qc-pill pass" id="qcOverallPill">PASSED QC</span>
+              </div>
+            </div>
+            <div class="qc-card qc-card-genai" id="genaiAuditCard" style="display: none;">
+              <div class="qc-header">Structural Retention</div>
+              <div class="qc-metric">
+                <span class="qc-sub-label">SSIM: <strong id="genaiSsimVal">0.00</strong> | Edge: <strong id="genaiEdgeVal">0.00</strong></span>
+                <span class="qc-pill pass" id="genaiReviewPill">PASS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action & Export Dock -->
+        <div class="action-dock">
+          <button type="button" class="btn-secondary" id="btnChainAugment" disabled title="Set augmented image as new input">
+            Chain (Use as New Input)
+          </button>
+          <button type="button" class="btn-secondary" id="btnDownloadLabels" disabled title="Download updated YOLO bounding boxes">
+            Download YOLO Labels (.txt)
+          </button>
+          <button type="button" class="btn-secondary btn-download-primary" id="btnDownloadImg" disabled>
+            Download Augmented Image
+          </button>
+          <button type="button" class="btn-secondary btn-download-zip" id="btnDownloadZip" disabled style="display: none;" title="Download all augmented outputs and labels as ZIP">
+            Download All Outputs (.zip)
+          </button>
+        </div>
+
+        <!-- Multi-Image Batch Output Gallery -->
+        <div class="batch-results-section" id="batchResultsSection" style="display: none;">
+          <div class="card-title">
+            <span id="batchResultsTitle">Batch Augmented Outputs (0)</span>
+            <span class="qc-pill pass" id="batchQcSummary">ALL READY</span>
+          </div>
+          <p class="batch-results-sub">Click any output card to inspect full-screen before/after comparison in the viewer above.</p>
+          <div class="batch-results-grid" id="batchResultsGrid"></div>
+        </div>
+
+        <!-- History -->
+        <div class="history-section" id="historySection">
+          <div class="card-title">
+            <span>Recent Generations History</span>
+            <button type="button" class="btn-secondary btn-refresh-sm" id="btnRefreshHistory">Refresh</button>
+          </div>
+          <div class="history-grid" id="historyGrid">
+            <p class="history-empty-msg">Loading recent generation history...</p>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </section>
+
+  <!-- =========================================================================
+       Editorial Technology, Datasets & About Sections
+       ========================================================================= -->
+  <section class="editorial-section" id="technologySection">
+    <div class="editorial-inner">
+      <div class="section-header-bar">
+        <div class="section-header-left">
+          <span class="hero-tag-dot" aria-hidden="true"></span>
+          <span class="mono-tag">03 // TECHNOLOGY</span>
+        </div>
+        <span class="mono-tag">DUAL-ENGINE ARCHITECTURE</span>
+      </div>
+      <div class="editorial-grid">
+        <div class="editorial-card reveal-on-scroll">
+          <span class="mono-tag">01 / DETERMINISTIC CV</span>
+          <h3>Physically-Grounded Optical &amp; Geometric Transforms</h3>
+          <p>Simulate wind-slanted rain streaks, atmospheric depth fog, low-light headlight preservation, polygonal overpass shadows, and homography camera shifts with exact bounding-box projection.</p>
+        </div>
+        <div class="editorial-card reveal-on-scroll">
+          <span class="mono-tag">02 / GENERATIVE AI</span>
+          <h3>Text-Guided Diffusion &amp; Structural Retention</h3>
+          <p>Synthesize complex environmental weather variations via Hugging Face InstructPix2Pix and FLUX pipelines, audited automatically using SSIM and edge-consistency metrics.</p>
+        </div>
+        <div class="editorial-card reveal-on-scroll">
+          <span class="mono-tag">03 / QUALITY GATE</span>
+          <h3>Automated Laplacian, Luminance &amp; Contrast Audit</h3>
+          <p>Every synthetic frame is evaluated for sharpness, exposure balance, and RMS contrast before entering your training dataset—preventing degraded samples from polluting detector weights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section editorial-section-alt" id="aboutSection">
+    <div class="editorial-inner">
+      <div class="section-header-bar">
+        <div class="section-header-left">
+          <span class="hero-tag-dot" aria-hidden="true"></span>
+          <span class="mono-tag">04 // ABOUT TRAFFIC AUGMENT AI</span>
+        </div>
+        <span class="mono-tag">SURVEILLANCE INTELLIGENCE SYSTEM</span>
+      </div>
+      <div class="datasets-split">
+        <div class="datasets-left reveal-on-scroll">
+          <h2>Bridging the Adverse Weather Gap in Traffic Vision</h2>
+          <p>Real-world highway surveillance and urban traffic cameras are constantly exposed to unpredictable environmental degradation—heavy rain, dense fog, nighttime low light, and oblique camera perspectives. Most object detection models fail when deployed in these conditions because training datasets predominantly consist of clear, daytime imagery.</p>
+          <p style="margin-top: 14px; color: var(--text-secondary); line-height: 1.6;">TrafficAugment AI solves this domain gap through a dual-engine architecture: combining physically-grounded computer vision transforms with text-guided generative neural diffusion, validated by automated structural SSIM and quality control gates.</p>
+        </div>
+        <div class="datasets-right reveal-on-scroll">
+          <div class="dataset-spec-box">
+            <div class="spec-row"><span>Core Objective</span><span class="spec-val">Adverse Weather Augmentation</span></div>
+            <div class="spec-row"><span>CV Engine</span><span class="spec-val">Rain · Fog · Night · Shadows · Homography</span></div>
+            <div class="spec-row"><span>GenAI Pipeline</span><span class="spec-val">Diffusion Synthesis + SSIM Auditing</span></div>
+            <div class="spec-row"><span>Annotation Preservation</span><span class="spec-val">Exact YOLO BBox Geometric Tracking</span></div>
+            <div class="spec-row"><span>Quality Control</span><span class="spec-val">Laplacian Sharpness &amp; Exposure Checks</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="editorial-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark footer-wordmark">TRAFFIC AUGMENT AI</span>
+        <p>Intelligent surveillance dataset augmentation for resilient traffic perception.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Overview</a>
+        <a href="#studioSection">Studio</a>
+        <a href="#technologySection">Technology</a>
+        <a href="#aboutSection">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Modules -->
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/studio.js') }}"></script>
+  <!-- Interactive Traffic Signal Camera POV & Motion Effects -->
+  <script src="{{ url_for('static', filename='js/visual-effects.js') }}"></script>
+</body>
+</html>

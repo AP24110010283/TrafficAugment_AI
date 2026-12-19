@@ -1,0 +1,27 @@
+# TrafficAugment AI - Minimal MVP Dependencies
+# Lean, Python 3.13-compatible, CPU-friendly configuration (No PyTorch/CUDA bloat)
+
+# Web Backend
+Flask>=3.0.0
+Flask-Cors>=4.0.0
+Werkzeug>=3.0.0
+
+# Image Processing & Classical Augmentation
+numpy>=1.26.0,<3.0.0
+Pillow>=10.2.0
+opencv-python-headless>=4.9.0.80
+albumentations>=1.4.0
+scipy>=1.12.0
+
+# Annotation & Quality Control Metrics
+imagehash>=4.3.1
+scikit-image>=0.22.0
+
+# Utilities & Configuration
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Testing
+pytest>=8.0.0
+
+huggingface_hub>=0.30.0

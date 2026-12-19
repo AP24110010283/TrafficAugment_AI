@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Data Files & Uploads (Never commit dataset images or generated assets)
+data/uploads/*
+!data/uploads/.gitkeep
+data/original/images/*
+!data/original/images/.gitkeep
+data/original/labels/*
+!data/original/labels/.gitkeep
+data/synthetic/*/*
+!data/synthetic/*/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
+data/samples/*
+!data/samples/.gitkeep
+data/metadata/*
+!data/metadata/.gitkeep
+
+# Environment variables & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+[Dd]esktop.ini
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
